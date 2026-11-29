@@ -6,11 +6,11 @@ Les jeux sont déployés automatiquement sur GitHub Pages à chaque push sur `ma
 
 <https://matthieutinnes.github.io/test-repo/>
 
-Le workflow `.github/workflows/deploy-pages.yml` publie la page d'accueil (`index.html`) ainsi que les dossiers `flappy/`, `plateforme/`, `lapin/` et `zombie/`. Il peut aussi être lancé manuellement depuis l'onglet « Actions » du dépôt.
+Le workflow `.github/workflows/deploy-pages.yml` publie la page d'accueil (`index.html`) ainsi que les dossiers `flappy/`, `plateforme/`, `lapin/`, `zombie/` et `clicker/`. Il peut aussi être lancé manuellement depuis l'onglet « Actions » du dépôt.
 
 ## Jeux
 
-Le dépôt contient quatre jeux en JavaScript, sans installation ni dépendance. La page d'accueil `index.html` permet de choisir entre eux.
+Le dépôt contient cinq jeux en JavaScript, sans installation ni dépendance. La page d'accueil `index.html` permet de choisir entre eux.
 
 ### Lancer les jeux
 
@@ -20,8 +20,9 @@ Ouvrez `index.html` dans votre navigateur (Chrome ou Firefox), ou directement l'
 - `plateforme/index.html` : jeu de plateforme en 3 niveaux
 - `lapin/index.html` : Lapin, un jeu type Doodle Jump
 - `zombie/index.html` : Zombie, un coureur infini
+- `clicker/index.html` : Cookie Clicker, un jeu de clic avec bâtiments automatiques
 
-Les quatre jeux fonctionnent en ouverture directe via `file://`.
+Les cinq jeux fonctionnent en ouverture directe via `file://`.
 
 ### Flappy Bird (`flappy/`)
 
@@ -138,6 +139,32 @@ Le coureur avance tout seul : le joueur ne fait que sauter par-dessus les zombie
 - `zombie/style.css` : mise en page, habillage des écrans et du bouton tactile.
 - `zombie/game.js` : simulation (génération des zombies à partir d'une graine, saut, collisions, difficulté), rendu et entrées.
 
+### Cookie Clicker (`clicker/`)
+
+#### Commandes
+
+| Action | Clavier | Souris / tactile |
+| --- | --- | --- |
+| Cuire un cookie (clic sur le gros cookie) | `Espace` ou `Entrée` | clic ou appui sur le cookie |
+| Acheter un bâtiment | `Tab` pour atteindre le bouton, puis `Entrée` ou `Espace` | clic ou appui sur le bouton |
+| Réinitialiser la progression | `Tab` pour atteindre le bouton, puis `Entrée` (confirmation demandée) | bouton « Réinitialiser » |
+
+#### Règles
+
+- Un clic sur le cookie rapporte 1 cookie.
+- Trois bâtiments, dans l'ordre : Curseur (0,1 cookie/s, coût de départ 15), Grand-mère (1 cookie/s, 100) et Ferme (8 cookies/s, 1 100).
+- Le coût d'un bâtiment est multiplié par 1,15 à chaque exemplaire possédé (coût = base × 1,15^n, arrondi à l'entier inférieur). Un bouton est désactivé si le solde ne suffit pas.
+- La production par seconde est la somme des bâtiments possédés, et les cookies augmentent en continu.
+- Pas de fin de partie : le jeu tourne tant que la page est ouverte. Les cookies gagnés pendant que la page est fermée ne sont pas comptés.
+- La progression est sauvegardée automatiquement dans le navigateur (`localStorage`, clé `clicker.save`) toutes les 5 secondes et à la fermeture de la page, puis restaurée à l'ouverture. Une sauvegarde absente ou corrompue repart de zéro.
+- « Réinitialiser » demande une confirmation puis efface la progression et la sauvegarde.
+
+#### Fichiers
+
+- `clicker/index.html` : structure de la page, gros cookie, liste des bâtiments et bouton de réinitialisation.
+- `clicker/style.css` : mise en page et habillage du cookie et des bâtiments.
+- `clicker/game.js` : constantes d'équilibrage, logique pure (clic, coûts, production, sauvegarde), rendu et entrées.
+
 ### Tests
 
 Les tests des jeux tournent avec Node, sans navigateur :
@@ -146,4 +173,4 @@ Les tests des jeux tournent avec Node, sans navigateur :
 node --test
 ```
 
-Les fichiers de tests sont `tests/plateforme.test.js` (niveaux et physique de `plateforme/`) et `tests/lapin.test.js` (génération, rebonds et fin de partie de `lapin/`), ainsi que `tests/zombie.test.js` (graine, saut, collision et plafond de difficulté de `zombie/`). Le montage DOM minimal partagé est dans `tests/support/loadGame.js`.
+Les fichiers de tests sont `tests/plateforme.test.js` (niveaux et physique de `plateforme/`) et `tests/lapin.test.js` (génération, rebonds et fin de partie de `lapin/`), ainsi que `tests/zombie.test.js` (graine, saut, collision et plafond de difficulté de `zombie/`) et `tests/clicker.test.js` (clic, coûts, production, sauvegarde et restauration de `clicker/`). Le montage DOM minimal partagé est dans `tests/support/loadGame.js`.

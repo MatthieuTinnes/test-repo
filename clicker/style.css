@@ -1,0 +1,175 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #3b2412;
+  background: linear-gradient(180deg, #f6e3c4 0%, #fbf3e4 100%);
+}
+
+.game-wrapper {
+  width: min(calc(100vw - 32px), 480px);
+  margin: 0 auto;
+  padding: 24px 0 40px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 0 0 12px;
+}
+
+.counter p {
+  margin: 4px 0;
+}
+
+.cookies {
+  font-size: 1.1rem;
+}
+
+.cookies strong {
+  font-size: 2.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rate {
+  color: #6b4a2b;
+}
+
+/* Gros cookie : bouton natif, donc cliquable à la souris, au toucher et au clavier. */
+.cookie-zone {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0 32px;
+}
+
+.cookie {
+  width: 220px;
+  height: 220px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.05s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cookie:active {
+  transform: scale(0.96);
+}
+
+.cookie:focus-visible {
+  outline: 3px solid #d9822b;
+  outline-offset: 6px;
+}
+
+.cookie-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #e9b872 0%, #c98a3c 55%, #9a5d22 100%);
+  box-shadow: 0 10px 24px rgba(90, 50, 15, 0.35), inset 0 -10px 18px rgba(80, 40, 10, 0.25);
+  position: relative;
+}
+
+/* Pépites de chocolat */
+.cookie-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 35%, #3b2412 0 6px, transparent 7px),
+    radial-gradient(circle at 62% 26%, #3b2412 0 5px, transparent 6px),
+    radial-gradient(circle at 70% 58%, #3b2412 0 7px, transparent 8px),
+    radial-gradient(circle at 42% 66%, #3b2412 0 5px, transparent 6px),
+    radial-gradient(circle at 22% 60%, #3b2412 0 4px, transparent 5px);
+}
+
+.buildings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.buildings li {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  text-align: left;
+}
+
+.building {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 2px solid #c98a3c;
+  border-radius: 6px;
+  background: #fff7ea;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.building:hover:not(:disabled) {
+  background: #fdebc8;
+}
+
+.building:focus-visible {
+  outline: 3px solid #d9822b;
+  outline-offset: 2px;
+}
+
+.building:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-color: #b9a58a;
+}
+
+.building-name {
+  font-weight: 600;
+}
+
+.building-cost {
+  font-variant-numeric: tabular-nums;
+}
+
+.building-info {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: #6b4a2b;
+}
+
+.reset {
+  margin-top: 28px;
+  padding: 8px 16px;
+  border: 1px solid #9a5d22;
+  border-radius: 6px;
+  background: transparent;
+  color: #6b4a2b;
+  font: inherit;
+  cursor: pointer;
+}
+
+.reset:focus-visible {
+  outline: 3px solid #d9822b;
+  outline-offset: 2px;
+}
