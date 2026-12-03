@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookie Clicker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-wrapper">
+    <header>
+      <h1>Cookie Clicker</h1>
+    </header>
+
+    <section class="counter" aria-live="polite">
+      <p class="cookies"><strong id="cookies">0</strong> cookies</p>
+      <p class="rate"><span id="cps">0</span> cookies/s · <span id="baked">0</span> cuits au total</p>
+    </section>
+
+    <div class="cookie-zone">
+      <button id="cookie" class="cookie" type="button" aria-label="Cliquer sur le cookie">
+        <span class="cookie-art" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <section class="buildings-section" aria-labelledby="buildings-title">
+      <h2 id="buildings-title">Bâtiments</h2>
+      <ul class="buildings">
+        <li>
+          <button id="buy-curseur" class="building" type="button">
+            <span class="building-name">Curseur</span>
+            <span class="building-cost">Coût : <strong id="cost-curseur">15</strong> cookies</span>
+          </button>
+          <p class="building-info">+<span id="cps-curseur">0,1</span> cookies/s · possédés : <strong id="owned-curseur">0</strong></p>
+        </li>
+        <li>
+          <button id="buy-grandmere" class="building" type="button">
+            <span class="building-name">Grand-mère</span>
+            <span class="building-cost">Coût : <strong id="cost-grandmere">100</strong> cookies</span>
+          </button>
+          <p class="building-info">+<span id="cps-grandmere">1</span> cookies/s · possédés : <strong id="owned-grandmere">0</strong></p>
+        </li>
+        <li>
+          <button id="buy-ferme" class="building" type="button">
+            <span class="building-name">Ferme</span>
+            <span class="building-cost">Coût : <strong id="cost-ferme">1 100</strong> cookies</span>
+          </button>
+          <p class="building-info">+<span id="cps-ferme">8</span> cookies/s · possédés : <strong id="owned-ferme">0</strong></p>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <button id="btn-reset" class="reset" type="button">Réinitialiser</button>
+    </footer>
+  </main>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
