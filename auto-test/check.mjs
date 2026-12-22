@@ -6,7 +6,7 @@ import { greet } from './greet.mjs'
 const errors = []
 if (add(2, 3) !== 5) errors.push(`add(2, 3) should be 5, got ${add(2, 3)}`)
 const version = JSON.parse(readFileSync(new URL('./deps.json', import.meta.url))).greeter
-const wanted = version.startsWith('1.') ? 'Hello Ada' : 'Hello, Ada!'
+const wanted = version === '1.0.0' ? 'Hello Ada' : 'Hello, Ada!'
 if (greet('Ada') !== wanted) {
   errors.push(`greeter ${version} expects greet('Ada') to be "${wanted}", got "${greet('Ada')}"`)
 }
