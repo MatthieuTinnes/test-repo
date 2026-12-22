@@ -1,0 +1,15 @@
+# Used by the tests of Kanbrigade's automations; runs only for pull requests to auto-test/base.
+name: auto-test CI
+on:
+  pull_request:
+    branches: [auto-test/base]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        run: node auto-test/check.mjs
